@@ -45,7 +45,7 @@ function setAndForwardRef({
   setLocalRef,
 }: Args): (ref: ElementRef<any>) => void {
   return function forwardRef(ref: ElementRef<any>) {
-    let forwardedRef = getForwardedRef();
+    const forwardedRef = getForwardedRef();
 
     setLocalRef(ref);
 
@@ -55,7 +55,8 @@ function setAndForwardRef({
       forwardedRef(ref);
     } else if (typeof forwardedRef === 'object' && forwardedRef != null) {
       // Handle createRef-based refs
-      forwardedRef = ref;
+      // @ts-ignore - We need to set current even though it's readonly
+      forwardedRef.current = ref;
     }
   };
 }
