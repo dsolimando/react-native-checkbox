@@ -13,7 +13,7 @@ import React from 'react';
 import {
   StyleSheet,
   ViewProps,
-  NativeMethods,
+  HostInstance,
   NativeSyntheticEvent,
   View,
 } from 'react-native';
@@ -65,7 +65,7 @@ type CommonProps = Readonly<
   }
 >;
 
-type CheckBoxNativeType = NativeMethods;
+type CheckBoxNativeType = HostInstance;
 
 type BoxType = 'circle' | 'square';
 type AnimationType =
@@ -163,7 +163,7 @@ const styles = StyleSheet.create({
 /**
  * Can't use CheckBoxNativeType because it has different props
  */
-type CheckBoxType = NativeMethods;
+type CheckBoxType = HostInstance;
 
 const CheckBoxWithRef = React.forwardRef(function CheckBoxWithRef(
   props: Props,

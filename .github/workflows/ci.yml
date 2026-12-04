@@ -31,3 +31,5 @@ jobs:
         run: yarn test:eslint
       - name: Build
         run: yarn build
+      - name: Verify published consumer package and Codegen
+        run: yarn test:package

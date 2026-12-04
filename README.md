@@ -14,6 +14,7 @@ Android Example             |  IOS Example | Windows Example             |
 
 | RN version              | Checkbox version               |
 | ----------------------- | ------------------------------ |
+| >= 0.88.1 (Android/iOS)   | This unreleased fork          |
 | >= 0.76 (New Architecture) | >= 0.5.20                    |
 | >= 0.62 to run on Windows  | 0.5                          |
 | > 0.60 & < 0.62         | >= 0.3 (Support iOS from 0.4)  |
@@ -23,13 +24,51 @@ Android Example             |  IOS Example | Windows Example             |
 
 The library supports the React Native New Architecture (Fabric/TurboModules):
 
-- **Android** and **Windows** run as native Fabric components.
+- **Windows** runs as a native Fabric component.
+- **Android** retains its native view manager through the New Architecture
+  interop layer.
 - **iOS** runs through the New Architecture interop layer (it is not yet a
   native Fabric component). It works under the New Architecture, but a full
   iOS codegen migration is still tracked in
   [#211](https://github.com/react-native-checkbox/react-native-checkbox/issues/211).
 
-The latest versions are developed and tested against React Native 0.82.
+This fork targets React Native 0.88.1 and React 19.3.0 on Android and iOS.
+Both platforms retain their native controls through the New Architecture
+interop layer; this fork does not introduce a new native Fabric implementation.
+The Android React Gradle plugin is applied without relying on the retired
+`newArchEnabled` flag: React Native 0.88 always uses the New Architecture.
+Windows sources are retained, but a Windows native build on RN 0.88 has not
+been validated. The Windows development dependency remains on 0.82.3.
+
+### Fork packaging and validation
+
+The distributable package is the `src` workspace, **not the repository root**.
+Do not install this monorepo's root through a Git dependency. From the root:
+
+```sh
+yarn install --frozen-lockfile
+yarn build
+yarn test:type-check
+yarn test:jest --runInBand
+yarn test:eslint
+yarn test:package
+cd src
+yarn pack --filename ../checkbox.tgz
+```
+
+`prepack` builds JavaScript before packing. The archive includes the original
+TypeScript Codegen specifications, compiled platform implementations, native
+sources and public typings. Consumer applications do not need a compatibility
+patch or a postinstall script.
+
+`test:package` checks the actual archive with a strict React Native 0.88
+JSX/ref consumer and runs Android and iOS Codegen. It does not replace native
+application builds or runtime interaction tests.
+
+The package name and version still match upstream (`@react-native-community/checkbox`
+`0.6.0`) while the release destination is being decided. **Do not publish this
+fork under the upstream name.** Choose the fork's release name/version before
+publishing or integrating a permanent dependency.
 
 ## Getting started
 

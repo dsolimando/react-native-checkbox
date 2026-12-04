@@ -4,7 +4,7 @@
     "incremental": false,                   /* Enable incremental compilation */
     "target": "es5",  
     "lib":["es6"],                      
-    "module": "commonjs",                     /* Specify module code generation: 'none', 'commonjs', 'amd', 'system', 'umd', 'es2015', or 'ESNext'. */
+    "module": "Node16",                     /* Specify module code generation: 'none', 'commonjs', 'amd', 'system', 'umd', 'es2015', or 'ESNext'. */
     "jsx": "react",                     /* Specify JSX code generation: 'preserve', 'react-native', or 'react'. */
     "declaration": true,                   /* Generates corresponding '.d.ts' file. */
     "declarationMap": false,                /* Generates a sourcemap for each corresponding '.d.ts' file. */
@@ -13,6 +13,9 @@
     "types":["jest"],
     /* Strict Type-Checking Options */
     "strict": true,                           /* Enable all strict type-checking options. */
+    "moduleResolution": "Node16",
+    "customConditions": ["react-native"],
+    "skipLibCheck": true,                           /* Enable all strict type-checking options. */
     "baseUrl": "./",
     "paths": {"*":["*","*.ios","*.android", "*.windows"]},                  /* A series of entries which re-map imports to lookup locations relative to the 'baseUrl'. */
     "esModuleInterop": true                   /* Enables emit interoperability between CommonJS and ES Modules via creation of namespace objects for all imports. Implies 'allowSyntheticDefaultImports'. */

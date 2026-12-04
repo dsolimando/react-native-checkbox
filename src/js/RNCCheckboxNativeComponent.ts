@@ -7,12 +7,13 @@
 
 'use strict';
 
-import type {ViewProps, ColorValue, HostComponent} from 'react-native';
 import type {
-  WithDefault,
-  BubblingEventHandler,
-} from 'react-native/Libraries/Types/CodegenTypes';
-import codegenNativeComponent from 'react-native/Libraries/Utilities/codegenNativeComponent';
+  ViewProps,
+  ColorValue,
+  HostComponent,
+  CodegenTypes,
+} from 'react-native';
+import {codegenNativeComponent} from 'react-native';
 
 type CheckBoxChangeEvent = Readonly<{
   value: boolean;
@@ -23,13 +24,13 @@ export interface RNCCheckboxNativeProps extends ViewProps {
    * If true the user won't be able to toggle the checkbox.
    * Default value is false.
    */
-  disabled?: WithDefault<boolean, false>;
+  disabled?: CodegenTypes.WithDefault<boolean, false>;
 
   /**
    * The value of the checkbox. If true the checkbox will be turned on.
    * Default value is false.
    */
-  value?: WithDefault<boolean, false>;
+  value?: CodegenTypes.WithDefault<boolean, false>;
 
   /**
    * Used to set the color of the checkbox when it is disabled.
@@ -59,9 +60,9 @@ export interface RNCCheckboxNativeProps extends ViewProps {
   /**
    * Called when the checkbox value changes.
    */
-  onChange?: BubblingEventHandler<CheckBoxChangeEvent>;
+  onChange?: CodegenTypes.BubblingEventHandler<CheckBoxChangeEvent>;
 }
 
-export default codegenNativeComponent<RNCCheckboxNativeProps>(
-  'RNCCheckbox',
-) as HostComponent<RNCCheckboxNativeProps>;
+export default codegenNativeComponent<RNCCheckboxNativeProps>('RNCCheckbox', {
+  excludedPlatforms: ['iOS', 'android'],
+}) as HostComponent<RNCCheckboxNativeProps>;

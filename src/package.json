@@ -3,10 +3,10 @@
   "version": "0.6.0",
   "description": "React Native Checkbox native modules for Android, iOS, and Windows",
   "keywords": ["checkbox", "react native", "react-native"],
-  "homepage": "https://github.com/react-native-community/react-native-checkbox#readme",
+  "homepage": "https://github.com/dsolimando/react-native-checkbox#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/react-native-community/react-native-checkbox.git"
+    "url": "https://github.com/dsolimando/react-native-checkbox.git"
   },
   "license": "MIT",
   "author": "Nicholas Lee <nicholaslee119@gmail.com>",
@@ -15,7 +15,7 @@
 
   "scripts": {
     "build": "tsc",
-    "prepublishOnly": "npm run build",
+    "prepack": "yarn build",
     "windows": "npx @react-native-community/cli run-windows",
     "test:windows": "jest --config jest.config.windows.js"
   },
@@ -23,11 +23,12 @@
   "devDependencies": {
     "@babel/core": "^7.25.0",
     "@eslint/js": "^9.10.0",
-    "@react-native/babel-preset": "0.82.0",
+    "@react-native/babel-preset": "0.88.1",
+    "@react-native/jest-preset": "0.88.1",
     "@testing-library/react-native": "^13.3.3",
     "@types/jest": "^29.5.12",
-    "@types/react": "^18.3.7",
-    "@types/react-test-renderer": "^18.3.1",
+    "@types/react": "^19.3.0",
+    "@types/react-test-renderer": "^19.1.0",
     "babel-plugin-module-resolver": "^5.0.0",
     "detox": "^20.17.0",
     "eslint": "^9.10.0",
@@ -37,18 +38,18 @@
     "typescript-eslint": "^8.20.0",
     "metro-config": "^0.81.0",
     "prettier": "^3.2.5",
-    "react": "19.0.0",
-    "react-native": "0.82.0",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
     "react-native-windows": "0.82.3",
-    "react-test-renderer": "19.0.0",
+    "react-test-renderer": "19.3.0",
     "typescript": "^5.7.0",
     "xcpretty": "0.2.8001",
     "@rnx-kit/jest-preset": "0.3.0"
   },
 
   "peerDependencies": {
-    "react": ">=18",
-    "react-native": ">=0.63",
+    "react": ">=19.3.0",
+    "react-native": ">=0.88.1",
     "react-native-windows": ">=0.63"
   },
 

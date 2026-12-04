@@ -1,5 +1,9 @@
 {
   "private": true,
+  "packageManager": "yarn@1.22.22",
+  "resolutions": {
+    "@types/react": "^19.3.0"
+  },
   "workspaces": [ "src", "example" ],
   "scripts": {
     "build": "cd src && yarn build",
@@ -8,6 +12,7 @@
     "test:type-check": "cd src && tsc --noEmit",
     "test:jest": "jest src",
     "test:coverage": "jest src --coverage",
+    "test:package": "node scripts/test-package.cjs",
     "test:detox:android:test:debug": "detox test -c android.emu.debug",
     "test:detox:android:test:release": "detox test -c android.emu.release",
     "test:detox:android:build:debug": "detox build -c android.emu.debug",
@@ -28,7 +33,7 @@
     "trailingComma": "all"
   },
   "jest": {
-    "preset": "react-native",
+    "preset": "@react-native/jest-preset",
     "testPathIgnorePatterns":[
       "node_modules",
       "example",

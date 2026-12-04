@@ -1,6 +1,6 @@
 # JS
 node_modules
-js
+js/**/__test__/
 
 # Config files
 .npmignore

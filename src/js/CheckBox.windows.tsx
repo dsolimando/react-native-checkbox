@@ -10,7 +10,7 @@ import React from 'react';
 import {
   StyleSheet,
   ViewProps,
-  NativeMethods,
+  HostInstance,
   NativeSyntheticEvent,
 } from 'react-native';
 import RNCCheckboxNativeComponent from './RNCCheckboxNativeComponent';
@@ -23,7 +23,7 @@ type CheckBoxEvent = NativeSyntheticEvent<
   }>
 >;
 
-type CheckBoxNativeType = NativeMethods;
+type CheckBoxNativeType = HostInstance;
 
 export type Props = Readonly<
   ViewProps & {
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
 /**
  * Can't use CheckBoxNativeType because it has different props
  */
-type CheckBoxType = NativeMethods;
+type CheckBoxType = HostInstance;
 
 const CheckBoxWithRef = React.forwardRef(function CheckBoxWithRef(
   props: Props,

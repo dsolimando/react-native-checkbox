@@ -12,11 +12,11 @@ Pod::Spec.new do |s|
   s.homepage     = package['homepage']
 
   s.description  = package['description']
-  s.platform     = :ios, "9.0"
+  s.platforms    = { :ios => min_ios_version_supported }
 
-  s.source       = { :git => "https://github.com/react-native-community/react-native-checkbox.git", :tag => "master" }
+  s.source       = { :git => "https://github.com/dsolimando/react-native-checkbox.git", :tag => "v#{s.version}" }
   s.source_files  = "ios/**/*.{h,m}"
   s.dependency 'BEMCheckBox', '~> 1.4'
-  s.dependency "React-Core"
+  install_modules_dependencies(s)
 
 end

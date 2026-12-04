@@ -13,7 +13,7 @@ import {
   StyleSheet,
   processColor,
   ViewProps,
-  NativeMethods,
+  HostInstance,
   NativeSyntheticEvent,
 } from 'react-native';
 // @ts-ignore setAndForwardRef type does not exist in @types/react-native
@@ -61,7 +61,7 @@ type NativeProps = Readonly<
   }
 >;
 
-type CheckBoxNativeType = NativeMethods;
+type CheckBoxNativeType = HostInstance;
 
 export type Props = Readonly<
   CommonProps & {
@@ -152,7 +152,7 @@ class CheckBox extends React.Component<Props> {
     const value = this.props.value || false;
 
     // @ts-ignore
-    nullthrows(this._nativeRef).setNativeProps({value: value});
+    nullthrows(this._nativeRef).setNativeProps({on: value});
 
     // Change the props after the native props are set in case the props
     // change removes the component
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
 /**
  * Can't use CheckBoxNativeType because it has different props
  */
-type CheckBoxType = NativeMethods;
+type CheckBoxType = HostInstance;
 
 const CheckBoxWithRef = React.forwardRef(function CheckBoxWithRef(
   props: Props,

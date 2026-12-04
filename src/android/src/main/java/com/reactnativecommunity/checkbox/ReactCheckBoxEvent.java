@@ -9,7 +9,6 @@ package com.reactnativecommunity.checkbox;
 import com.facebook.react.bridge.Arguments;
 import com.facebook.react.bridge.WritableMap;
 import com.facebook.react.uimanager.events.Event;
-import com.facebook.react.uimanager.events.RCTEventEmitter;
 
 /** Event emitted by a CheckBoxManager once a checkbox is manipulated. */
 /*package*/ class ReactCheckBoxEvent extends Event<ReactCheckBoxEvent> {
@@ -18,8 +17,8 @@ import com.facebook.react.uimanager.events.RCTEventEmitter;
 
   private final boolean mIsChecked;
 
-  public ReactCheckBoxEvent(int viewId, boolean isChecked) {
-    super(viewId);
+  public ReactCheckBoxEvent(int surfaceId, int viewId, boolean isChecked) {
+    super(surfaceId, viewId);
     mIsChecked = isChecked;
   }
 
@@ -39,11 +38,7 @@ import com.facebook.react.uimanager.events.RCTEventEmitter;
   }
 
   @Override
-  public void dispatch(RCTEventEmitter rctEventEmitter) {
-    rctEventEmitter.receiveEvent(getViewTag(), getEventName(), serializeEventData());
-  }
-
-  private WritableMap serializeEventData() {
+  protected WritableMap getEventData() {
     WritableMap eventData = Arguments.createMap();
     eventData.putInt("target", getViewTag());
     eventData.putBoolean("value", getIsChecked());
